@@ -1,1 +1,11 @@
 .DS_Store
+build/
+boost_1_92_0/
+.vscode/
+plan/
+tmp/
+spider.cpp
+project/
+read.txt
+program/build/
+program/boost_1_92_0/
