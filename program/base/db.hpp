@@ -16,7 +16,7 @@ public:
     void createTables();
     void savePage(const std::string& url, const std::unordered_map<std::string, int>& words);
     std::vector<SearchItem> findDocuments(const std::vector<std::string>& terms, int limit = 10);
-	 void clearTables();
+	 void cleanTables();
 
 
 private:

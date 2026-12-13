@@ -13,7 +13,9 @@ TextIndexer::TextIndexer() {
 }
 
 std::string TextIndexer::removeTags(const std::string& html) {
-    static const std::regex scriptsRe(R"(<(script|style)\b[^>]*>[\s\S]*?<\/\1>)", std::regex::icase);
+    //static const std::regex scriptsRe(R"(<(script|style)\b[^>]*>[\s\S]*?<\/\1>)", std::regex::icase);
+    static const std::regex scriptsRe(R"(<(script|style)\b[^>]*>[\s\S]*?</\1>)", std::regex::icase);
+
     static const std::regex commentsRe(R"(<!--[\s\S]*?-->)");
     static const std::regex tagsRe(R"(<[^>]*>)");
     static const std::regex entitiesRe(R"(&[a-zA-Z0-9#]+;)");

@@ -22,9 +22,13 @@ cmake -B build -S
 #Запуск    
 Запуск программы «Паук» для индексации страниц:    
 ./build/spider    
+или
+./build/spider --clean   для очистки таблиц
 
 Запуск программы-поисковика:     
-./build/search_server    
+./build/search_server  
+или
+./build/search_server --clean   для очистки таблиц  
 
 Запуск в браузере http://localhost:8080    
 

@@ -110,7 +110,7 @@ std::vector<SearchItem> Database::findDocuments(const std::vector<std::string>& 
     return items;
 }
 
-void Database::clearTables() {
+void Database::cleanTables() {
     pqxx::connection conn(connStr_);
     pqxx::work tx(conn);
     tx.exec("TRUNCATE TABLE documents_words, words, documents RESTART IDENTITY;");

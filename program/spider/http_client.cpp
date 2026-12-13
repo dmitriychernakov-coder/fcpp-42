@@ -21,7 +21,9 @@ using tcp = net::ip::tcp;
 
 
 UrlParts HttpClient::splitUrl(const std::string& url) {
-    static const std::regex re(R"(^(https?):\/\/([^\/:]+)(?::(\d+))?(\/.*)?$)", std::regex::icase);
+    //static const std::regex re(R"(^(https?):\/\/([^\/:]+)(?::(\d+))?(\/.*)?$)", std::regex::icase);
+	static const std::regex re(R"(^(https?)://([^/:]+)(?::(\d+))?(/.*)?$)", std::regex::icase);
+
     std::smatch m;
     if (!std::regex_match(url, m, re)) {
         throw std::invalid_argument("Bad URL: " + url);
