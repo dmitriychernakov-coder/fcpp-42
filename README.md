@@ -10,13 +10,17 @@
 
 
 #Состав проекта    
-common/ — парсер конфигурационного файла.    
+base/ — парсер конфигурационного файла.    
 spider/ — программа «Паук» обхода страниц.    
 search_server/ — программа-поисковик.    
-config.ini — файл конфигурации.    
+config.ini — файл конфигурации.
+
+#Создание базы данных    
+$(brew --prefix libpq)/bin/createdb -U postgres search_engine
+    
 
 #Сборка проекта
-cmake -B build -S    
+cmake -B build -S (должен быть каталог boost_1_92_0) 
 сmake --build build    
 
 #Запуск    

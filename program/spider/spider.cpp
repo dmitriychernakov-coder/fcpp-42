@@ -15,6 +15,7 @@ int main(int argc, char* argv[]) {
     	if (arg == "--clean" || arg == "--clear") {
             db.cleanTables();
             std::cout << "Database clean.\n";
+			 return 0;
         }
 	}
         std::cout << "Starting: " << cfg.startUrl
