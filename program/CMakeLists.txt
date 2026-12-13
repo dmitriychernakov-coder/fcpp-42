@@ -5,7 +5,16 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-set(LOCAL_BOOST_DIR "${CMAKE_CURRENT_SOURCE_DIR}../../boost_1_92_0")
+set(LOCAL_BOOST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../boost_1_92_0")
+if(EXISTS "${LOCAL_BOOST_DIR}")
+    set(BOOST_INCLUDE_DIR "${LOCAL_BOOST_DIR}")
+else()
+    find_path(BOOST_INCLUDE_DIR boost/beast.hpp
+        PATHS "/usr/local/include" "/opt/homebrew/include" "/usr/include"
+        REQUIRED
+    )
+endif()
+
 
 find_library(BOOST_LOCALE_LIB
     NAMES boost_locale boost_locale-mt
@@ -42,7 +51,7 @@ add_library(base STATIC
 )
 target_include_directories(base PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/base"
-    "${LOCAL_BOOST_DIR}"
+    "${BOOST_INCLUDE_DIR}"
     "${PQXX_INCLUDE_DIR}"
     "${PQ_INCLUDE_DIR}"
 )
